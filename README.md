@@ -10,12 +10,14 @@ website/
 ├── index.html                       # 中文首页（唯一主页面）
 ├── CNAME                            # GitHub Pages 自定义域名（www.lds.net.cn）
 ├── en/
-│   └── index.html                   # 英文版入口占位页（仅保留链接，待中文定稿后翻译）
+│   └── index.html                   # 英文版（与中文版同结构、同样式，可通过顶部「中文」切回）
 ├── assets/
 │   ├── css/style.css                # 独立样式表
 │   ├── js/main.js                   # 独立脚本：导航、折叠菜单、滚动动画、联系方式解码
 │   └── img/
-│       ├── favicon.ico              # 原站 favicon
+│       ├── favicon.ico              # 由本人照片裁切的 16/32/48/64 多尺寸图标
+│       ├── favicon-32.png           # 32px PNG 图标
+│       ├── apple-touch-icon.png     # 180px 苹果主屏图标
 │       ├── portrait/profile.webp    # 本人真实职业照
 │       └── services/                # 服务能力辅助配图（AI 生成）
 │           ├── bid.webp
@@ -45,7 +47,7 @@ python -m http.server 8765
 | 首屏 | `#top` | 左：英文眉题 / 主标题 / 副标题 / 20 YEARS EXPERIENCE / 两个按钮；右：本人职业照（完整上半身） |
 | 01 客户痛点 | `#challenges` | 项目没人牵头 / 现场推不动 / 异地不放心 / 缺少专业支撑（编号细线排版，非卡片堆叠） |
 | 02 服务能力 | `#services` | 投标支撑 / 项目管理 / 现场交付 / 异地协作（图文交错分栏） |
-| 03 专业实力 | `#strength` | 数字 20 年、12 项资质 + 11 项资质清单（+ 等 12 项）+ 职业轨迹时间轴 |
+| 03 专业实力 | `#strength` | 数字 20 年、12 项资质 + 9 项资质清单（+ 等 12 项）+ 职业轨迹时间轴（左右两栏等高、行高等分对齐） |
 | 04 合作方式 | `#engagement` | 按需介入 / 本地 + 远程 / 直接对接 |
 | 05 联系 | `#contact` | 微信/手机、邮箱（原有防爬解码机制） |
 | 页脚 | — | © 2026 www.lds.net.cn · English 入口 |
@@ -59,7 +61,7 @@ python -m http.server 8765
 | `assets/img/services/pm.webp` | AI 生成（ImageGen）原创辅助配图 | 项目进度评审会议示意，非真实项目案例 |
 | `assets/img/services/delivery.webp` | AI 生成（ImageGen）原创辅助配图 | 数据中心机房工程实施示意，非真实项目案例 |
 | `assets/img/services/remote.webp` | AI 生成（ImageGen）原创辅助配图 | 远程视频会议协作示意，非真实项目案例 |
-| `assets/img/favicon.ico` | 原网站沿用 | 不变 |
+| `assets/img/favicon.ico`、`favicon-32.png`、`apple-touch-icon.png` | 由本人照片 `profile.webp` 裁切生成 | 取头部 460×460 区域（原图 1000×1094 的 x280 y50），生成 16/32/48/64 多尺寸 ICO（16/32 轻微锐化）与 180px 触控图标 |
 
 所有配图无水印、无第三方版权素材，统一深蓝/暖调风格；图片均带 `alt` 描述，非首屏图片配置 `loading="lazy" decoding="async"`。
 
@@ -69,7 +71,7 @@ python -m http.server 8765
 |---|---|
 | 微信 / 手机联系方式 | 沿用原 `data-b64` base64 编码 + 占位文本；`main.js` 用 `TextDecoder('utf-8')` 在浏览器端还原为 `+86 189-4500-5855（微信同号）`；爬虫/无 JS 环境只能看到占位文字 |
 | 邮箱联系方式 | 同上机制，还原为 `101000101@qq.com` |
-| English 入口 | 导航 `EN` 链接 + 页脚 `English` 链接，指向 `en/index.html`（极简占位页，含返回中文版链接） |
+| English 入口 | 中文页导航 `EN` 与页脚 `English` 指向 `en/index.html`；英文页为完整翻译版，导航「中文」与页脚「中文」切回中文页 |
 | 域名信息 | 根目录 `CNAME` 内容保持 `www.lds.net.cn`；页脚保留 `© 2026 www.lds.net.cn` |
 
 未虚构证书编号、客户、业绩或荣誉；资质清单与职业轨迹均基于原有真实资料整理。
@@ -100,7 +102,8 @@ python -m http.server 8765
 | 折叠菜单 | 点击后 `aria-expanded=true`、`class="nav open"`，6 个导航项 + 按钮全部展开（已截图确认） |
 | 联系方式解码 | 渲染后 DOM 显示 `+86 189-4500-5855（微信同号）` 与 `101000101@qq.com` |
 | 图片懒加载 | 服务配图 `loading="lazy"`，直接访问均 200 |
-| 英文入口 | `en/index.html` 200，返回中文版链接正常 |
+| 英文页 | `en/index.html` 200；1440px 与 390px 均无横向溢出（scrollWidth = clientWidth）；联系方式解码为 `+86 189-4500-5855 (WeChat)` / `101000101@qq.com` |
+| 图标 | favicon.ico 19.7 KB（16/32/48/64 四尺寸，PNG 条目），favicon-32.png、apple-touch-icon.png 均 200 |
 | 控制台 | 无 JS 报错（联系方式解码、菜单切换等脚本均正常执行） |
 
 ## 部署
