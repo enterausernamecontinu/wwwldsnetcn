@@ -15,7 +15,7 @@ website/
 │   ├── css/style.css                # 独立样式表
 │   ├── js/main.js                   # 独立脚本：导航、折叠菜单、滚动动画、联系方式解码
 │   └── img/
-│       ├── favicon.ico              # 由本人照片裁切的 16/32/48/64 多尺寸图标
+│       ├── favicon.ico              # 本人照片全幅正方形化的 16/32/48/64 多尺寸图标
 │       ├── favicon-32.png           # 32px PNG 图标
 │       ├── apple-touch-icon.png     # 180px 苹果主屏图标
 │       ├── portrait/profile.webp    # 本人真实职业照
@@ -61,7 +61,7 @@ python -m http.server 8765
 | `assets/img/services/pm.webp` | AI 生成（ImageGen）原创辅助配图 | 项目进度评审会议示意，非真实项目案例 |
 | `assets/img/services/delivery.webp` | AI 生成（ImageGen）原创辅助配图 | 数据中心机房工程实施示意，非真实项目案例 |
 | `assets/img/services/remote.webp` | AI 生成（ImageGen）原创辅助配图 | 远程视频会议协作示意，非真实项目案例 |
-| `assets/img/favicon.ico`、`favicon-32.png`、`apple-touch-icon.png` | 由本人照片 `profile.webp` 裁切生成 | 取头部 460×460 区域（原图 1000×1094 的 x280 y50），生成 16/32/48/64 多尺寸 ICO（16/32 轻微锐化）与 180px 触控图标 |
+| `assets/img/favicon.ico`、`favicon-32.png`、`apple-touch-icon.png` | 由本人照片 `profile.webp` 生成 | 保留全幅不裁切：等比缩放到 1000×1000 内（914×1000），左右用象牙白 #F5F3EE 补足正方形，再生成 16/32/48/64 多尺寸 ICO（16/32 轻微锐化）与 180px 触控图标 |
 
 所有配图无水印、无第三方版权素材，统一深蓝/暖调风格；图片均带 `alt` 描述，非首屏图片配置 `loading="lazy" decoding="async"`。
 
@@ -103,7 +103,7 @@ python -m http.server 8765
 | 联系方式解码 | 渲染后 DOM 显示 `+86 189-4500-5855（微信同号）` 与 `101000101@qq.com` |
 | 图片懒加载 | 服务配图 `loading="lazy"`，直接访问均 200 |
 | 英文页 | `en/index.html` 200；1440px 与 390px 均无横向溢出（scrollWidth = clientWidth）；联系方式解码为 `+86 189-4500-5855 (WeChat)` / `101000101@qq.com` |
-| 图标 | favicon.ico 19.7 KB（16/32/48/64 四尺寸，PNG 条目），favicon-32.png、apple-touch-icon.png 均 200 |
+| 图标 | favicon.ico 20.8 KB（16/32/48/64 四尺寸，PNG 条目），favicon-32.png、apple-touch-icon.png 均 200 |
 | 控制台 | 无 JS 报错（联系方式解码、菜单切换等脚本均正常执行） |
 
 ## 部署
