@@ -121,6 +121,7 @@ ol, ul { list-style: none; }
 .hero-photo figcaption {
     position: relative; z-index: 1; margin-top: 18px;
     font-size: 15px; font-weight: 500; letter-spacing: 0.6px; color: var(--navy-2);
+    text-wrap: balance;
 }
 
 /* ---------- Sections ---------- */
@@ -183,18 +184,21 @@ ol, ul { list-style: none; }
     color: #fff; letter-spacing: -2px;
 }
 .stat span { display: block; margin-top: 10px; font-size: 14px; letter-spacing: 2px; color: var(--copper); }
-.strength-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+.strength-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: stretch; }
 .strength-grid h3 {
     font-size: 15px; font-weight: 700; letter-spacing: 2px; color: var(--copper);
     margin-bottom: 20px;
 }
+.timeline-block, .cred-block { display: flex; flex-direction: column; }
+.timeline, .cred-list { flex: 1; display: flex; flex-direction: column; }
 .cred-list li {
+    flex: 1; display: flex; align-items: center;
     padding: 13px 0; border-bottom: 1px solid var(--line-light);
     font-size: 15.5px; color: rgba(255, 255, 255, 0.9);
 }
 .cred-list .cred-more { color: var(--copper); border-bottom: none; font-size: 14px; letter-spacing: 1px; }
 .timeline li {
-    display: flex; gap: 22px; padding: 16px 0; border-bottom: 1px solid var(--line-light);
+    flex: 1; display: flex; align-items: flex-start; gap: 22px; padding: 16px 0; border-bottom: 1px solid var(--line-light);
 }
 .timeline li:last-child { border-bottom: none; }
 .timeline span {
@@ -236,6 +240,20 @@ ol, ul { list-style: none; }
 }
 .footer-inner a { color: var(--copper); font-family: var(--serif); letter-spacing: 1px; }
 .footer-inner a:hover { color: #fff; }
+
+/* ---------- Chinese labels ---------- */
+html[lang="zh-CN"] .eyebrow { font-size: 13px; letter-spacing: 2.5px; }
+html[lang="zh-CN"] .sec-label { font-size: 13px; letter-spacing: 2px; }
+html[lang="zh-CN"] .hero-proof span { font-size: 14px; letter-spacing: 2px; line-height: 1.7; }
+
+/* ---------- English page ---------- */
+html[lang="en"] .brand-main { letter-spacing: 0.2px; }
+html[lang="en"] .hero h1 { font-size: clamp(30px, 3.6vw, 50px); letter-spacing: -1px; line-height: 1.22; }
+html[lang="en"] .stat span { letter-spacing: 1.5px; }
+html[lang="en"] .timeline span { width: 88px; letter-spacing: 1px; }
+html[lang="en"] .timeline strong { font-size: 16.5px; }
+html[lang="en"] .challenge-grid p { font-size: 16px; }
+html[lang="en"] .service-body p { max-width: 430px; }
 
 /* ---------- Reveal ---------- */
 .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
