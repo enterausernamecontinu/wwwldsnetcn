@@ -1,62 +1,265 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lds.net.cn - 个人站点</title>
-<meta name="description" content="个人静态站点，记录技术笔记与项目资料。">
-<link rel="stylesheet" href="assets/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目管理与交付顾问 · 二十年项目一线经验</title>
+    <meta name="description" content="二十年大型国央企与龙头上市公司项目一线经验，提供投标支撑、项目管理、现场交付与异地协作。黑龙江本地落地，全国及海外项目远程协作。">
+    <meta name="keywords" content="项目管理,项目交付,投标支撑,系统集成,现场管理,黑龙江,项目管理顾问">
+    <link rel="canonical" href="https://www.lds.net.cn/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="项目管理与交付顾问 · 二十年项目一线经验">
+    <meta property="og:description" content="复杂项目，需要一个真正能把事情做成的人。投标支撑、项目管理、现场交付与异地协作。">
+    <meta property="og:url" content="https://www.lds.net.cn/">
+    <meta property="og:image" content="https://www.lds.net.cn/assets/img/portrait/profile.webp">
+    <link rel="icon" href="assets/img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body id="top">
-<header class="topbar">
-  <div class="wrap bar">
-    <a class="brand" href="index.html">lds.net.cn</a>
-    <nav class="nav">
-      <a href="index.html" aria-current="page">首页</a>
-      <a href="articles.html">文章</a>
-      <a href="about.html">关于</a>
-    </nav>
-    <select id="jump" class="jump" aria-label="页面导航">
-      <option value="index.html">首页</option>
-      <option value="articles.html">文章</option>
-      <option value="about.html">关于</option>
-    </select>
-  </div>
+<body>
+
+<header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+        <a class="brand" href="#top">
+            <span class="brand-main">项目交付顾问</span>
+            <span class="brand-sub">PROJECT DELIVERY CONSULTANT</span>
+        </a>
+        <nav class="nav" id="primaryNav" aria-label="主导航">
+            <a href="#challenges">客户痛点</a>
+            <a href="#services">服务能力</a>
+            <a href="#strength">专业实力</a>
+            <a href="#engagement">合作方式</a>
+            <a class="nav-lang" href="en/index.html" lang="en">EN</a>
+            <a class="btn btn-primary" href="#contact">联系本人</a>
+        </nav>
+        <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="primaryNav">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <h1>欢迎来到 lds.net.cn</h1>
-    <p class="lead">一个简洁、快速的静态站点。无广告、无追踪脚本，专注内容本身。</p>
-    <div class="actions">
-      <a class="btn primary" href="articles.html">查看文章</a>
-      <a class="btn" href="about.html">站点说明</a>
-    </div>
-  </section>
+<main>
 
-  <section class="cards">
-    <a class="card" href="articles.html">
-      <h2>文章</h2>
-      <p>技术笔记、项目管理与数字化实践记录。</p>
-    </a>
-    <a class="card" href="about.html">
-      <h2>关于</h2>
-      <p>站点介绍、更新方式与联系说明。</p>
-    </a>
-  </section>
+    <!-- ========== 首屏 ========== -->
+    <section class="hero" id="top">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <p class="eyebrow">PROJECT DELIVERY CONSULTANT</p>
+                <h1>复杂项目，<br>需要一个真正能<br>把事情<em>做成</em>的人。</h1>
+                <p class="hero-sub">二十年大型企业项目一线经验，从投标支撑、项目统筹到现场实施与最终验收，为企业提供可信赖的项目交付支持。</p>
+                <div class="hero-proof">
+                    <strong>20</strong>
+                    <span>YEARS<br>EXPERIENCE</span>
+                </div>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#services">了解服务</a>
+                    <a class="btn btn-outline" href="#contact">联系本人</a>
+                </div>
+            </div>
+            <figure class="hero-photo reveal">
+                <div class="hero-photo-frame">
+                    <img src="assets/img/portrait/profile.webp" width="1000" height="1094" alt="项目管理与交付顾问本人职业照" fetchpriority="high">
+                </div>
+                <figcaption>二十年项目一线 · 大型国央企与龙头上市公司</figcaption>
+            </figure>
+        </div>
+    </section>
 
-  <section class="recent">
-    <h2>最近更新</h2>
-    <ul class="list">
-      <li><a href="articles.html">站点上线：从三丰云迁移到 GitHub Pages</a><span>2026-12-31</span></li>
-      <li><a href="articles.html">静态站结构与发布流程说明</a><span>2026-12-31</span></li>
-    </ul>
-  </section>
+    <!-- ========== 01 客户痛点 ========== -->
+    <section class="section section--white" id="challenges">
+        <div class="container">
+            <div class="section-head">
+                <p class="sec-label">01 / THE REAL CHALLENGE</p>
+                <h2>项目推进中，真正困难的往往不是技术本身。</h2>
+            </div>
+            <ol class="challenge-grid">
+                <li class="reveal">
+                    <span class="num">01</span>
+                    <div>
+                        <h3>项目没人牵头</h3>
+                        <p>投标、实施、验收各管一段，出了问题没人兜底。</p>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <span class="num">02</span>
+                    <div>
+                        <h3>现场推不动</h3>
+                        <p>供应商多头、进度失控，问题开了口子没人闭环。</p>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <span class="num">03</span>
+                    <div>
+                        <h3>异地不放心</h3>
+                        <p>海外或外省项目，缺少本地可靠、能落地的人。</p>
+                    </div>
+                </li>
+                <li class="reveal">
+                    <span class="num">04</span>
+                    <div>
+                        <h3>缺少专业支撑</h3>
+                        <p>技术方案、投标文件、项目统筹缺少有经验的人。</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ========== 02 服务能力 ========== -->
+    <section class="section section--tint" id="services">
+        <div class="container">
+            <div class="section-head">
+                <p class="sec-label">02 / WHAT I DELIVER</p>
+                <h2>不只是管理项目，更重要的是把项目做成。</h2>
+            </div>
+            <div class="service-rows">
+                <article class="service-row reveal">
+                    <figure class="service-media">
+                        <img src="assets/img/services/bid.webp" width="1100" height="802" loading="lazy" decoding="async" alt="桌面上的技术方案文件、工程图纸与笔记本电脑">
+                    </figure>
+                    <div class="service-body">
+                        <span class="num">01</span>
+                        <h3>投标支撑</h3>
+                        <p>技术方案、造价分析、投标文件及专业技术支撑。</p>
+                    </div>
+                </article>
+                <article class="service-row service-row--reverse reveal">
+                    <figure class="service-media">
+                        <img src="assets/img/services/pm.webp" width="1100" height="802" loading="lazy" decoding="async" alt="会议室中的项目进度评审场景">
+                    </figure>
+                    <div class="service-body">
+                        <span class="num">02</span>
+                        <h3>项目管理</h3>
+                        <p>全生命周期项目管理、进度统筹、资源协调和风险控制。</p>
+                    </div>
+                </article>
+                <article class="service-row reveal">
+                    <figure class="service-media">
+                        <img src="assets/img/services/delivery.webp" width="1100" height="802" loading="lazy" decoding="async" alt="数据中心机房内的工程实施与巡检场景">
+                    </figure>
+                    <div class="service-body">
+                        <span class="num">03</span>
+                        <h3>现场交付</h3>
+                        <p>现场协调、供应商管理、系统集成、问题闭环及验收管理。</p>
+                    </div>
+                </article>
+                <article class="service-row service-row--reverse reveal">
+                    <figure class="service-media">
+                        <img src="assets/img/services/remote.webp" width="1100" height="802" loading="lazy" decoding="async" alt="远程视频会议协作场景">
+                    </figure>
+                    <div class="service-body">
+                        <span class="num">04</span>
+                        <h3>异地协作</h3>
+                        <p>黑龙江本地落地，全国及海外项目远程协作。</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 03 专业实力 ========== -->
+    <section class="section section--navy" id="strength">
+        <div class="container">
+            <div class="section-head">
+                <p class="sec-label">03 / TRACK RECORD</p>
+                <h2>二十年积累，形成真正的交付能力。</h2>
+            </div>
+            <div class="stats-row">
+                <div class="stat reveal">
+                    <strong>20</strong>
+                    <span>年项目经验</span>
+                </div>
+                <div class="stat reveal">
+                    <strong>12</strong>
+                    <span>项专业资质</span>
+                </div>
+            </div>
+            <div class="strength-grid">
+                <div class="timeline-block reveal">
+                    <h3>职业轨迹</h3>
+                    <ol class="timeline">
+                        <li><span>2006</span><div><strong>入行</strong><p>从项目现场做起，参与大型政企信息化项目交付。</p></div></li>
+                        <li><span>央企</span><div><strong>项目一线</strong><p>在央企与国际级项目中走完投标、实施到验收的全流程。</p></div></li>
+                        <li><span>上市公司</span><div><strong>大型项目统筹</strong><p>头部安防与系统集成上市企业，负责大型项目规划与现场交付。</p></div></li>
+                        <li><span>信创</span><div><strong>国产化项目</strong><p>从方案选型到上线验收，推动国产化替代落地。</p></div></li>
+                        <li><span>现在</span><div><strong>独立交付顾问</strong><p>面向全国及海外客户提供项目牵头、投标支撑与现场交付服务。</p></div></li>
+                    </ol>
+                </div>
+                <div class="cred-block reveal">
+                    <h3>专业资质</h3>
+                    <ul class="cred-list">
+                        <li>PMP 项目管理专业人士认证</li>
+                        <li>信息系统项目管理师</li>
+                        <li>信息安全工程师</li>
+                        <li>网络工程师</li>
+                        <li>信息系统监理师</li>
+                        <li>咨询工程师（投资）</li>
+                        <li>一级建造师</li>
+                        <li>二级建造师</li>
+                        <li>二级造价工程师</li>
+                        <li>信息技术工程师</li>
+                        <li>通信工程师</li>
+                        <li class="cred-more">…等 12 项，均可官方核验</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 04 合作方式 ========== -->
+    <section class="section section--white" id="engagement">
+        <div class="container">
+            <div class="section-head">
+                <p class="sec-label">04 / HOW WE WORK TOGETHER</p>
+                <h2>灵活合作，不增加不必要的成本。</h2>
+            </div>
+            <div class="eng-grid">
+                <div class="eng reveal">
+                    <span class="num">01</span>
+                    <h3>按需介入</h3>
+                    <p>一个问题、一个阶段或整个项目。</p>
+                </div>
+                <div class="eng reveal">
+                    <span class="num">02</span>
+                    <h3>本地 + 远程</h3>
+                    <p>黑龙江现场支持，全国及海外项目远程协作。</p>
+                </div>
+                <div class="eng reveal">
+                    <span class="num">03</span>
+                    <h3>直接对接</h3>
+                    <p>直接与本人沟通，报价透明，能力范围清晰。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== 05 联系 ========== -->
+    <section class="section section--contact" id="contact">
+        <div class="container contact-inner">
+            <p class="sec-label sec-label--light">05 / CONTACT</p>
+            <h2>你的项目，值得认真对待。</h2>
+            <p class="contact-lead">一句话说清你的处境，我来判断能不能接、怎么接。</p>
+            <div class="contact-cards">
+                <div class="contact-card reveal">
+                    <span>微信 / 手机</span>
+                    <strong class="contact-line" data-b64="Kzg2IDE4OS00NTAwLTU4NTXvvIjlvq7kv6HlkIzlj7fvvIk=">加微信获取联系方式</strong>
+                </div>
+                <div class="contact-card reveal">
+                    <span>邮箱</span>
+                    <strong class="contact-line" data-b64="MTAxMDAwMTAxQHFxLmNvbQ==">发送邮件获取联系方式</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
 </main>
 
-<footer class="wrap foot">
-  <p>lds.net.cn · 纯静态页面 · <a href="#top" id="toTop">返回顶部</a></p>
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <span>© 2026 www.lds.net.cn</span>
+        <a href="en/index.html" lang="en">English</a>
+    </div>
 </footer>
-<script src="assets/main.js"></script>
+
+<script src="assets/js/main.js"></script>
 </body>
 </html>
