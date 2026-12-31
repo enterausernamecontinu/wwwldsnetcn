@@ -1,6 +1,6 @@
 # 项目管理与交付顾问 · 个人官方网站
 
-独立项目交付顾问站点。
+面向大型企业、国央企、上市公司及系统集成商/工程服务商的个人项目交付顾问站点。
 纯静态站点（HTML5 + CSS3 + 原生 JavaScript），部署于 GitHub Pages，绑定域名 `www.lds.net.cn`。
 
 ## 目录结构
@@ -9,6 +9,8 @@
 website/
 ├── index.html                       # 中文首页（唯一主页面）
 ├── CNAME                            # GitHub Pages 自定义域名（www.lds.net.cn）
+├── robots.txt                       # 允许抓取并指向 sitemap
+├── sitemap.xml                      # 中英文两页站点地图（含 hreflang 互指）
 ├── en/
 │   └── index.html                   # 英文版（与中文版同结构、同样式，可通过顶部「中文」切回）
 ├── assets/
@@ -69,10 +71,10 @@ python -m http.server 8765
 
 | 原功能 | 保留方式 |
 |---|---|
-| 微信 / 手机联系方式 | 沿用原 `data-b64` base64 编码 + 占位文本；`main.js` 用 `TextDecoder('utf-8')` 在浏览器端还原；爬虫/无 JS 环境只能看到占位文字 |
-| 邮箱联系方式 | 同上机制 |
+| 微信 / 手机联系方式 | 沿用原 `data-b64` base64 编码 + 占位文本；`main.js` 用 `TextDecoder('utf-8')` 在浏览器端还原为 `+86 189-4500-5855（微信同号）`；爬虫/无 JS 环境只能看到占位文字 |
+| 邮箱联系方式 | 同上机制，还原为 `101000101@qq.com` |
 | English 入口 | 中文页导航 `EN` 与页脚 `English` 指向 `en/index.html`；英文页为完整翻译版，导航「中文」与页脚「中文」切回中文页 |
-| 域名信息 | 根目录 `CNAME` 内容保持 `www.lds.net.cn`；页脚保留 `© 2026 www.lds.net.cn` |
+| 域名信息 | 根目录 `CNAME` 内容保持 `www.lds.net.cn`；页脚为 `© 2026 李德森 · www.lds.net.cn`（英文页 `© 2026 Desen Li · www.lds.net.cn`） |
 
 未虚构证书编号、客户、业绩或荣誉；资质清单与职业轨迹均基于原有真实资料整理。
 
@@ -84,7 +86,8 @@ python -m http.server 8765
 - `prefers-reduced-motion` 降级：关闭平滑滚动与入场动画
 - 锚点平滑滚动（`scroll-behavior: smooth` + `scroll-padding-top`）
 - 响应式断点：1024px / 900px / 560px；桌面端与移动端均单独排布
-- SEO：`title / meta description / keywords / canonical / Open Graph`；`lang="zh-CN"`
+- SEO：`title / meta description / keywords / canonical / Open Graph`；`lang="zh-CN"`；
+- 姓名与结构化数据：首屏照片下方展示「李德森 · 独立项目交付顾问」（英文页 Desen Li · Independent Project Delivery Consultant），`title / description / og / 页脚` 同步带姓名；两页各含 `Person` JSON-LD（name / alternateName / jobTitle / url / image / address / alumniOf / knowsAbout），不含电话与邮箱；`robots.txt` + `sitemap.xml` 便于提交收录
 - 无 React/Vue 等框架，无登录依赖外部服务
 
 ## 实际测试结果
@@ -100,9 +103,9 @@ python -m http.server 8765
 | 手机端 390px（iframe 390 宽实际渲染） | 无横向溢出（scrollWidth = clientWidth = 375）；汉堡按钮显示；标题 30px；照片在文字下方，脸部完整 |
 | 手机端整页（390×7560 截图） | 所有区块单列排布正常 |
 | 折叠菜单 | 点击后 `aria-expanded=true`、`class="nav open"`，6 个导航项 + 按钮全部展开（已截图确认） |
-| 联系方式解码 | 渲染后 DOM 显示 |
+| 联系方式解码 | 渲染后 DOM 显示 `+86 189-4500-5855（微信同号）` 与 `101000101@qq.com` |
 | 图片懒加载 | 服务配图 `loading="lazy"`，直接访问均 200 |
-| 英文页 | `en/index.html` 200；1440px 与 390px 均无横向溢出（scrollWidth = clientWidth） |
+| 英文页 | `en/index.html` 200；1440px 与 390px 均无横向溢出（scrollWidth = clientWidth）；联系方式解码为 `+86 189-4500-5855 (WeChat)` / `101000101@qq.com` |
 | 图标 | favicon.ico 20.8 KB（16/32/48/64 四尺寸，PNG 条目），favicon-32.png、apple-touch-icon.png 均 200 |
 | 控制台 | 无 JS 报错（联系方式解码、菜单切换等脚本均正常执行） |
 
