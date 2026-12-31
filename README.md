@@ -69,8 +69,8 @@ python -m http.server 8765
 
 | 原功能 | 保留方式 |
 |---|---|
-| 微信 / 手机联系方式 | 沿用原 `data-b64` base64 编码 + 占位文本；`main.js` 用 `TextDecoder('utf-8')` 在浏览器端还原为 `+86 189-4500-5855（微信同号）`；爬虫/无 JS 环境只能看到占位文字 |
-| 邮箱联系方式 | 同上机制，还原为 `101000101@qq.com` |
+| 微信 / 手机联系方式 | 沿用原 `data-b64` base64 编码 + 占位文本；`main.js` 用 `TextDecoder('utf-8')` 在浏览器端还原；爬虫/无 JS 环境只能看到占位文字 |
+| 邮箱联系方式 | 同上机制 |
 | English 入口 | 中文页导航 `EN` 与页脚 `English` 指向 `en/index.html`；英文页为完整翻译版，导航「中文」与页脚「中文」切回中文页 |
 | 域名信息 | 根目录 `CNAME` 内容保持 `www.lds.net.cn`；页脚保留 `© 2026 www.lds.net.cn` |
 
@@ -100,9 +100,9 @@ python -m http.server 8765
 | 手机端 390px（iframe 390 宽实际渲染） | 无横向溢出（scrollWidth = clientWidth = 375）；汉堡按钮显示；标题 30px；照片在文字下方，脸部完整 |
 | 手机端整页（390×7560 截图） | 所有区块单列排布正常 |
 | 折叠菜单 | 点击后 `aria-expanded=true`、`class="nav open"`，6 个导航项 + 按钮全部展开（已截图确认） |
-| 联系方式解码 | 渲染后 DOM 显示 `+86 189-4500-5855（微信同号）` 与 `101000101@qq.com` |
+| 联系方式解码 | 渲染后 DOM 显示 |
 | 图片懒加载 | 服务配图 `loading="lazy"`，直接访问均 200 |
-| 英文页 | `en/index.html` 200；1440px 与 390px 均无横向溢出（scrollWidth = clientWidth）；联系方式解码为 `+86 189-4500-5855 (WeChat)` / `101000101@qq.com` |
+| 英文页 | `en/index.html` 200；1440px 与 390px 均无横向溢出（scrollWidth = clientWidth） |
 | 图标 | favicon.ico 20.8 KB（16/32/48/64 四尺寸，PNG 条目），favicon-32.png、apple-touch-icon.png 均 200 |
 | 控制台 | 无 JS 报错（联系方式解码、菜单切换等脚本均正常执行） |
 
