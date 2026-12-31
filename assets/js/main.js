@@ -22,18 +22,20 @@
     var toggle = document.getElementById('navToggle');
     var nav = document.getElementById('primaryNav');
     if (toggle && nav) {
+        var labelOpen = toggle.getAttribute('data-label-open') || '打开菜单';
+        var labelClose = toggle.getAttribute('data-label-close') || '关闭菜单';
         function closeNav() {
             nav.classList.remove('open');
             toggle.classList.remove('open');
             toggle.setAttribute('aria-expanded', 'false');
-            toggle.setAttribute('aria-label', '打开菜单');
+            toggle.setAttribute('aria-label', labelOpen);
         }
         toggle.addEventListener('click', function () {
             var willOpen = !nav.classList.contains('open');
             nav.classList.toggle('open', willOpen);
             toggle.classList.toggle('open', willOpen);
             toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-            toggle.setAttribute('aria-label', willOpen ? '关闭菜单' : '打开菜单');
+            toggle.setAttribute('aria-label', willOpen ? labelClose : labelOpen);
         });
         nav.querySelectorAll('a').forEach(function (a) {
             a.addEventListener('click', closeNav);
