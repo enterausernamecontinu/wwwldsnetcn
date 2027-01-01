@@ -86,7 +86,7 @@ python -m http.server 8765
 - `prefers-reduced-motion` 降级：关闭平滑滚动与入场动画
 - 锚点平滑滚动（`scroll-behavior: smooth` + `scroll-padding-top`）
 - 响应式断点：1024px / 900px / 560px；桌面端与移动端均单独排布
-- 访问统计：中英文页 `<head>` 内含 Cloudflare Web Analytics 脚本（无 Cookie，仅汇总访问量/来源/国家，token 65737ea3…），不采集个人信息，也不影响页面加载
+- 访问统计：中英文页 `</head>` 前并排两段 —— ① 51.la 同步安装代码（`sdk.51.la/js-sdk-pro.min.js`，id/ck `JxxkWY6Gd4h6P7Qh`），国内访客统计；② Cloudflare Web Analytics（token 65737ea3…），海外访客统计（其上报域名 cloudflareinsights.com 在大陆被阻断，故只作海外对照）
 - SEO：`title / meta description / keywords / canonical / Open Graph`；`lang="zh-CN"`；
 - 导航品牌：左上角 `独立项目交付顾问` / `PROJECT DELIVERY CONSULTANT`（英文页 `Project Delivery` / `CONSULTANT · 20 YEARS`），主标 19px 不换行；
 - 标题口径：中文 `李德森 · 独立项目交付顾问｜二十年项目管理与交付一线经验`，英文 `Desen Li · Independent Project Delivery Consultant | 20 Years`；
