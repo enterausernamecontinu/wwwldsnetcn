@@ -46,13 +46,13 @@ python -m http.server 8765
 
 | 区块 | 锚点 | 内容 |
 |---|---|---|
-| 首屏 | `#top` | 左：英文眉题 / 主标题 / 副标题 / 20 YEARS EXPERIENCE / 两个按钮；右：本人职业照（完整上半身） |
+| 首屏 | `#top` | 左：主标题 / 副标题 / 20 年项目经验 / 两个按钮（原眉题已删，避免一屏三次重复身份）；右：本人职业照（完整上半身）+ 图注「李德森 · 独立项目交付顾问」 |
 | 01 客户痛点 | `#challenges` | 项目没人牵头 / 现场推不动 / 异地不放心 / 缺少专业支撑（编号细线排版，非卡片堆叠） |
 | 02 服务能力 | `#services` | 投标支撑 / 项目管理 / 现场交付 / 异地协作（图文交错分栏） |
 | 03 专业实力 | `#strength` | 数字 20 年、12 项资质 + 9 项资质清单（+ 等 12 项）+ 职业轨迹时间轴（左右两栏等高、行高等分对齐） |
 | 04 合作方式 | `#engagement` | 按需介入 / 本地 + 远程 / 直接对接 |
 | 05 联系 | `#contact` | 微信/手机、邮箱（原有防爬解码机制） |
-| 页脚 | — | © 2026 www.lds.net.cn · English 入口 |
+| 页脚 | — | © 2026 李德森 · 保留所有权利 · English 入口（英文页 © 2026 Desen Li. All rights reserved.） |
 
 ## 图片来源及授权说明
 
@@ -74,7 +74,7 @@ python -m http.server 8765
 | 微信 / 手机联系方式 | 沿用原 `data-b64` base64 编码 + 占位文本；`main.js` 用 `TextDecoder('utf-8')` 在浏览器端还原为 `+86 189-4500-5855（微信同号）`；爬虫/无 JS 环境只能看到占位文字 |
 | 邮箱联系方式 | 同上机制，还原为 `101000101@qq.com` |
 | English 入口 | 中文页导航 `EN` 与页脚 `English` 指向 `en/index.html`；英文页为完整翻译版，导航「中文」与页脚「中文」切回中文页 |
-| 域名信息 | 根目录 `CNAME` 内容保持 `www.lds.net.cn`；页脚为 `© 2026 李德森 · www.lds.net.cn`（英文页 `© 2026 Desen Li · www.lds.net.cn`） |
+| 域名信息 | 根目录 `CNAME` 内容保持 `www.lds.net.cn`；页脚不再写域名，改为 `© 2026 李德森 · 保留所有权利`（英文页 `© 2026 Desen Li. All rights reserved.`） |
 
 未虚构证书编号、客户、业绩或荣誉；资质清单与职业轨迹均基于原有真实资料整理。
 
@@ -88,6 +88,8 @@ python -m http.server 8765
 - 响应式断点：1024px / 900px / 560px；桌面端与移动端均单独排布
 - 访问统计：中英文页 `<head>` 内含 Cloudflare Web Analytics 脚本（无 Cookie，仅汇总访问量/来源/国家，token 65737ea3…），不采集个人信息，也不影响页面加载
 - SEO：`title / meta description / keywords / canonical / Open Graph`；`lang="zh-CN"`；
+- 导航品牌：左上角 `独立项目交付顾问` / `PROJECT DELIVERY CONSULTANT`（英文页 `Project Delivery` / `CONSULTANT · 20 YEARS`），主标 19px 不换行；
+- 标题口径：中文 `李德森 · 独立项目交付顾问｜二十年项目管理与交付一线经验`，英文 `Desen Li · Independent Project Delivery Consultant | 20 Years`；
 - 姓名与结构化数据：首屏照片下方展示「李德森 · 独立项目交付顾问」（英文页 Desen Li · Independent Project Delivery Consultant），`title / description / og / 页脚` 同步带姓名；两页各含 `Person` JSON-LD（name / alternateName / jobTitle / url / image / address / alumniOf / knowsAbout），不含电话与邮箱；`robots.txt` + `sitemap.xml` 便于提交收录
 - 无 React/Vue 等框架，无登录依赖外部服务
 
