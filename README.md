@@ -86,6 +86,7 @@ python -m http.server 8765
 - `prefers-reduced-motion` 降级：关闭平滑滚动与入场动画
 - 锚点平滑滚动（`scroll-behavior: smooth` + `scroll-padding-top`）
 - 响应式断点：1024px / 900px / 560px；桌面端与移动端均单独排布
+- 访问统计：中英文页 `<head>` 内含 Cloudflare Web Analytics 脚本（无 Cookie，仅汇总访问量/来源/国家，token 65737ea3…），不采集个人信息，也不影响页面加载
 - SEO：`title / meta description / keywords / canonical / Open Graph`；`lang="zh-CN"`；
 - 姓名与结构化数据：首屏照片下方展示「李德森 · 独立项目交付顾问」（英文页 Desen Li · Independent Project Delivery Consultant），`title / description / og / 页脚` 同步带姓名；两页各含 `Person` JSON-LD（name / alternateName / jobTitle / url / image / address / alumniOf / knowsAbout），不含电话与邮箱；`robots.txt` + `sitemap.xml` 便于提交收录
 - 无 React/Vue 等框架，无登录依赖外部服务
