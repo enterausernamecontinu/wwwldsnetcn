@@ -225,16 +225,6 @@ ol, ul { list-style: none; }
 /* ---------- 05 Contact ---------- */
 .contact-inner { max-width: 980px; }
 .contact-lead { margin-top: 16px; font-size: 18px; color: rgba(255, 255, 255, 0.72); }
-.contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
-.contact-card { border: 1px solid var(--line-light); padding: 30px 34px; }
-.contact-card span {
-    display: block; font-size: 12px; font-weight: 700; letter-spacing: 3px;
-    color: var(--copper); margin-bottom: 12px;
-}
-.contact-line {
-    display: block; font-size: 21px; font-weight: 700; color: #fff;
-    letter-spacing: 0.5px; font-variant-numeric: tabular-nums; white-space: nowrap;
-}
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--navy-deep); border-top: 1px solid var(--line-light); }
@@ -301,7 +291,6 @@ html[lang="en"] .hero-photo figcaption strong { font-size: 15px; letter-spacing:
     .service-rows { gap: 56px; }
     .stats-row { gap: 28px; margin-bottom: 56px; }
     .stat strong { font-size: 72px; }
-    .contact-cards { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {
@@ -320,7 +309,6 @@ html[lang="en"] .hero-photo figcaption strong { font-size: 15px; letter-spacing:
     .service-body h3 { font-size: 23px; }
     .service-body .num { font-size: 32px; }
     .stat strong { font-size: 60px; }
-    .contact-line { font-size: 17px; white-space: normal; word-break: break-all; }
     .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
 }
 
@@ -328,4 +316,66 @@ html[lang="en"] .hero-photo figcaption strong { font-size: 15px; letter-spacing:
     html { scroll-behavior: auto; }
     .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     .nav, .nav-toggle span, .btn { transition: none !important; }
+}
+
+/* =========================================================
+   05 Contact · 留言表单（Web3Forms）
+   ========================================================= */
+.contact-form { margin-top: 44px; max-width: 720px; }
+.contact-form .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.cf-field { display: block; margin-bottom: 20px; }
+.cf-field > span {
+    display: block; font-size: 12px; font-weight: 700; letter-spacing: 3px;
+    color: var(--copper); margin-bottom: 10px;
+}
+.cf-field input,
+.cf-field textarea {
+    display: block; width: 100%; padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line-light); border-radius: 2px;
+    color: #fff; font-family: inherit; font-size: 16px; line-height: 1.6;
+    transition: border-color .18s ease, background-color .18s ease;
+}
+.cf-field input { height: 52px; }
+.cf-field textarea { min-height: 150px; resize: vertical; }
+.cf-field input::placeholder,
+.cf-field textarea::placeholder { color: rgba(255, 255, 255, 0.36); }
+.cf-field input:focus,
+.cf-field textarea:focus {
+    outline: none; border-color: var(--copper); background: rgba(255, 255, 255, 0.08);
+}
+.cf-field input:-webkit-autofill,
+.cf-field input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0 1000px #1a2c44 inset;
+    caret-color: #fff;
+}
+
+.cf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 4px; }
+.cf-submit {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 168px; height: 52px; padding: 0 34px;
+    background: var(--copper); border: 1px solid var(--copper); border-radius: 2px;
+    color: var(--navy-deep); font-family: inherit; font-size: 15px; font-weight: 700;
+    letter-spacing: 2px; cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.cf-submit:hover { background: #fff; border-color: #fff; }
+.cf-submit:disabled { opacity: .55; cursor: default; }
+.cf-note { font-size: 13px; color: rgba(255, 255, 255, 0.5); }
+
+.cf-status { display: none; margin-top: 16px; font-size: 14px; color: var(--copper); }
+.cf-status.is-on { display: block; }
+.cf-status.is-err { color: #E39A8A; }
+
+/* 蜜罐字段：真人看不见，机器人会填 */
+.cf-hp { display: none !important; }
+
+@media (max-width: 560px) {
+    .contact-form { margin-top: 32px; }
+    .contact-form .cf-row { grid-template-columns: 1fr; gap: 0; }
+    .cf-field textarea { min-height: 130px; }
+    .cf-actions { gap: 12px; }
+    .cf-submit { width: 100%; }
 }

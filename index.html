@@ -257,25 +257,36 @@
             <p class="sec-label sec-label--light">05 / 联系方式</p>
             <h2>你的项目，值得认真对待。</h2>
             <p class="contact-lead">一句话说清你的处境，我来判断能不能接、怎么接。</p>
-            <div class="contact-cards">
-                <div class="contact-card reveal">
-                    <span>微信 / 手机</span>
-                    <strong class="contact-line" data-b64="Kzg2IDE4OS00NTAwLTU4NTXvvIjlvq7kv6HlkIzlj7fvvIk=">加微信获取联系方式</strong>
+            <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST"
+                  data-ok="留言已收到，我会尽快回复你。" data-err="发送失败，请稍后再试。">
+                <input type="hidden" name="access_key" value="ca42c76e-b020-4ad6-b309-b7ecb4d1656f">
+                <input type="hidden" name="subject" value="官网留言 · 新的项目咨询">
+                <input type="hidden" name="from_name" value="lds.net.cn 官网表单">
+                <input type="hidden" name="redirect" value="https://www.lds.net.cn/?sent=1#contact">
+                <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off">
+
+                <div class="cf-row">
+                    <label class="cf-field">
+                        <span>称呼</span>
+                        <input type="text" name="name" required placeholder="怎么称呼您">
+                    </label>
+                    <label class="cf-field">
+                        <span>邮箱</span>
+                        <input type="email" name="email" required placeholder="用于接收回复">
+                    </label>
                 </div>
-                <div class="contact-card reveal">
-                    <span>邮箱</span>
-                    <strong class="contact-line" data-b64="MTAxMDAwMTAxQHFxLmNvbQ==">发送邮件获取联系方式</strong>
+                <label class="cf-field">
+                    <span>项目情况</span>
+                    <textarea name="message" rows="5" required placeholder="一句话说清你的处境：项目在哪、卡在哪、想怎么合作"></textarea>
+                </label>
+                <div class="cf-actions">
+                    <button class="cf-submit" type="submit">发送留言</button>
+                    <span class="cf-note">通常 1 个工作日内回复，仅用于本次沟通。</span>
                 </div>
-            </div>
+                <p class="cf-status" id="cfStatus" role="status" aria-live="polite"></p>
+            </form>
         </div>
     </section>
-<form action="https://api.web3forms.com/submit" method="POST">
-  <input type="hidden" name="access_key" value="ca42c76e-b020-4ad6-b309-b7ecb4d1656f">
-  <input type="text" name="name" required>
-  <input type="email" name="email" required>
-  <textarea name="message" required></textarea>
-  <button type="submit">Submit</button>
-</form>
 </main>
 
 <footer class="site-footer">
@@ -285,7 +296,8 @@
     </div>
 </footer>
 
-<script src="assets/js/main.js"></script>
-<script src="https://s1.lds.net.cn:9443/stats/stat.js" async></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/contact-form.js" defer></script>
+    <script src="https://s1.lds.net.cn:9443/stats/stat.js" async></script>
 </body>
 </html>

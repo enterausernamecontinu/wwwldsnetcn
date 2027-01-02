@@ -257,16 +257,34 @@
             <p class="sec-label sec-label--light">05 / CONTACT</p>
             <h2>Your project deserves to be taken seriously.</h2>
             <p class="contact-lead">Tell me your situation in a few lines — I'll tell you whether I can help, and how.</p>
-            <div class="contact-cards">
-                <div class="contact-card reveal">
-                    <span>WECHAT / PHONE</span>
-                    <strong class="contact-line" data-b64="Kzg2IDE4OS00NTAwLTU4NTUgKFdlQ2hhdCk=">Reveal phone &amp; WeChat</strong>
+            <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST"
+                  data-ok="Message received. I'll get back to you shortly." data-err="Sending failed. Please try again.">
+                <input type="hidden" name="access_key" value="ca42c76e-b020-4ad6-b309-b7ecb4d1656f">
+                <input type="hidden" name="subject" value="Website enquiry · New project">
+                <input type="hidden" name="from_name" value="lds.net.cn website form">
+                <input type="hidden" name="redirect" value="https://www.lds.net.cn/en/?sent=1#contact">
+                <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off">
+
+                <div class="cf-row">
+                    <label class="cf-field">
+                        <span>NAME</span>
+                        <input type="text" name="name" required placeholder="How should I address you">
+                    </label>
+                    <label class="cf-field">
+                        <span>EMAIL</span>
+                        <input type="email" name="email" required placeholder="For my reply">
+                    </label>
                 </div>
-                <div class="contact-card reveal">
-                    <span>EMAIL</span>
-                    <strong class="contact-line" data-b64="MTAxMDAwMTAxQHFxLmNvbQ==">Reveal email address</strong>
+                <label class="cf-field">
+                    <span>YOUR SITUATION</span>
+                    <textarea name="message" rows="5" required placeholder="In a few lines: where the project is, where it is stuck, and how you would like to work together."></textarea>
+                </label>
+                <div class="cf-actions">
+                    <button class="cf-submit" type="submit">Send Message</button>
+                    <span class="cf-note">Usually a reply within one business day. Used only for this enquiry.</span>
                 </div>
-            </div>
+                <p class="cf-status" id="cfStatus" role="status" aria-live="polite"></p>
+            </form>
         </div>
     </section>
 
@@ -280,6 +298,7 @@
 </footer>
 
 <script src="../assets/js/main.js"></script>
+<script src="../assets/js/contact-form.js" defer></script>
 <script src="https://s1.lds.net.cn:9443/stats/stat.js" async></script>
 </body>
 </html>

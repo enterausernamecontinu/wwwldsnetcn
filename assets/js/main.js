@@ -2,7 +2,6 @@
    - 吸顶导航阴影
    - 移动端折叠菜单
    - 轻量滚动入场动画（尊重 prefers-reduced-motion）
-   - 联系方式解码（防爬：HTML 内为 base64，仅浏览器端还原）
 */
 (function () {
     'use strict';
@@ -61,12 +60,4 @@
         }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
         revealEls.forEach(function (el) { io.observe(el); });
     }
-
-    // 4. 联系方式解码（支持中文 UTF-8）
-    document.querySelectorAll('[data-b64]').forEach(function (el) {
-        try {
-            var bytes = Uint8Array.from(atob(el.dataset.b64), function (c) { return c.charCodeAt(0); });
-            el.textContent = new TextDecoder('utf-8').decode(bytes);
-        } catch (e) { /* 保持占位文本 */ }
-    });
 })();
